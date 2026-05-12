@@ -1,0 +1,403 @@
+{
+  "_meta": {
+    "tool": "MCAD",
+    "version": "0.2.0",
+    "exported_at": "2026-05-11T16:13:39.819Z",
+    "purpose": "Complete system description for LLM analysis. All positions are in canvas pixels. Wire lengths use the project scale unit."
+  },
+  "scale": {
+    "ratio": "1:100",
+    "units": "ft",
+    "px_per_unit": 8
+  },
+  "system_summary": "System contains 5 component(s) and 4 wire connection(s).\n• PCS-01 (Power Station) [capacity=1000kW, voltage=480, status=online]: receives from [COM-02.P_OUT → P_IN, COM-03.P_OUT → P_IN, COM-04.P_OUT → P_IN]; sends to [P_OUT → MET-05.P_IN].\n• COM-02 (Combiner Box) [strings=1, max_amps=125, voltage=1000, fused=true]: sends to [P_OUT → PCS-01.P_IN].\n• COM-03 (Combiner Box) [strings=1, max_amps=125, voltage=1000, fused=true]: sends to [P_OUT → PCS-01.P_IN].\n• COM-04 (Combiner Box) [strings=1, max_amps=125, voltage=1000, fused=true]: sends to [P_OUT → PCS-01.P_IN].\n• MET-05 (Meter) [ct_ratio=100:5]: receives from [PCS-01.P_OUT → P_IN].",
+  "component_count": 5,
+  "connection_count": 4,
+  "block_type_catalogue": {
+    "combiner": {
+      "name": "Combiner Box",
+      "label": "CB",
+      "ports": [
+        {
+          "name": "P_OUT",
+          "direction": "output",
+          "max_connections": 1,
+          "color_hint": "#3fb950"
+        },
+        {
+          "name": "P_MON",
+          "direction": "monitor",
+          "max_connections": 4,
+          "color_hint": "#484f58"
+        }
+      ],
+      "property_schema": {
+        "strings": {
+          "type": "int",
+          "unit": null,
+          "default": 1
+        },
+        "max_amps": {
+          "type": "float",
+          "unit": "A",
+          "default": 125
+        },
+        "voltage": {
+          "type": "float",
+          "unit": "V",
+          "default": 1000
+        },
+        "fused": {
+          "type": "bool",
+          "unit": null,
+          "default": true
+        }
+      },
+      "computed_fields": {
+        "wire_run_ft": "SUM(edges.length_ft)"
+      }
+    },
+    "pcs": {
+      "name": "Power Station",
+      "label": "PCS",
+      "ports": [
+        {
+          "name": "P_IN",
+          "direction": "input",
+          "max_connections": "unlimited",
+          "color_hint": "#388bfd"
+        },
+        {
+          "name": "P_OUT",
+          "direction": "output",
+          "max_connections": 1,
+          "color_hint": "#3fb950"
+        },
+        {
+          "name": "P_MON",
+          "direction": "monitor",
+          "max_connections": 2,
+          "color_hint": "#484f58"
+        }
+      ],
+      "property_schema": {
+        "capacity": {
+          "type": "string",
+          "unit": null,
+          "default": "1000kW"
+        },
+        "voltage": {
+          "type": "float",
+          "unit": "V",
+          "default": 480
+        },
+        "mfr": {
+          "type": "string",
+          "unit": null,
+          "default": ""
+        },
+        "status": {
+          "type": "string",
+          "unit": null,
+          "default": "online"
+        }
+      },
+      "computed_fields": {
+        "cb_count": "COUNT(incoming.combiner)",
+        "total_amps": "SUM(incoming.max_amps)",
+        "wire_total_ft": "SUM(edges.length_ft)"
+      }
+    },
+    "inverter": {
+      "name": "Inverter",
+      "label": "INV",
+      "ports": [
+        {
+          "name": "DC_IN",
+          "direction": "input",
+          "max_connections": 6,
+          "color_hint": "#388bfd"
+        },
+        {
+          "name": "AC_OUT",
+          "direction": "output",
+          "max_connections": 1,
+          "color_hint": "#3fb950"
+        }
+      ],
+      "property_schema": {
+        "dc_v": {
+          "type": "float",
+          "unit": "V",
+          "default": 1000
+        },
+        "ac_v": {
+          "type": "float",
+          "unit": "V",
+          "default": 480
+        },
+        "eff": {
+          "type": "float",
+          "unit": "%",
+          "default": 98.5
+        }
+      },
+      "computed_fields": {
+        "dc_inputs": "COUNT(incoming)"
+      }
+    },
+    "meter": {
+      "name": "Meter",
+      "label": "MTR",
+      "ports": [
+        {
+          "name": "P_IN",
+          "direction": "input",
+          "max_connections": 1,
+          "color_hint": "#388bfd"
+        }
+      ],
+      "property_schema": {
+        "meter_id": {
+          "type": "string",
+          "unit": null,
+          "default": ""
+        },
+        "ct_ratio": {
+          "type": "string",
+          "unit": null,
+          "default": "100:5"
+        }
+      },
+      "computed_fields": {}
+    }
+  },
+  "components": [
+    {
+      "id": "PCS-01",
+      "block_type": "pcs",
+      "block_name": "Power Station",
+      "position_px": {
+        "x": 304,
+        "y": 176
+      },
+      "properties": {
+        "capacity": "1000kW",
+        "voltage": 480,
+        "mfr": "",
+        "status": "online"
+      },
+      "computed": {
+        "cb_count": 3,
+        "total_amps": 375,
+        "wire_total_ft": 65.259
+      },
+      "port_connections": {
+        "P_IN": {
+          "direction": "input",
+          "connected_to": [
+            "COM-02.P_OUT",
+            "COM-03.P_OUT",
+            "COM-04.P_OUT"
+          ],
+          "is_open": false
+        },
+        "P_OUT": {
+          "direction": "output",
+          "connected_to": [
+            "MET-05.P_IN"
+          ],
+          "is_open": false
+        },
+        "P_MON": {
+          "direction": "monitor",
+          "connected_to": [],
+          "is_open": true
+        }
+      }
+    },
+    {
+      "id": "COM-02",
+      "block_type": "combiner",
+      "block_name": "Combiner Box",
+      "position_px": {
+        "x": 104,
+        "y": 96
+      },
+      "properties": {
+        "strings": 1,
+        "max_amps": 125,
+        "voltage": 1000,
+        "fused": true
+      },
+      "computed": {},
+      "port_connections": {
+        "P_OUT": {
+          "direction": "output",
+          "connected_to": [
+            "PCS-01.P_IN"
+          ],
+          "is_open": false
+        },
+        "P_MON": {
+          "direction": "monitor",
+          "connected_to": [],
+          "is_open": true
+        }
+      }
+    },
+    {
+      "id": "COM-03",
+      "block_type": "combiner",
+      "block_name": "Combiner Box",
+      "position_px": {
+        "x": 104,
+        "y": 192
+      },
+      "properties": {
+        "strings": 1,
+        "max_amps": 125,
+        "voltage": 1000,
+        "fused": true
+      },
+      "computed": {},
+      "port_connections": {
+        "P_OUT": {
+          "direction": "output",
+          "connected_to": [
+            "PCS-01.P_IN"
+          ],
+          "is_open": false
+        },
+        "P_MON": {
+          "direction": "monitor",
+          "connected_to": [],
+          "is_open": true
+        }
+      }
+    },
+    {
+      "id": "COM-04",
+      "block_type": "combiner",
+      "block_name": "Combiner Box",
+      "position_px": {
+        "x": 104,
+        "y": 296
+      },
+      "properties": {
+        "strings": 1,
+        "max_amps": 125,
+        "voltage": 1000,
+        "fused": true
+      },
+      "computed": {},
+      "port_connections": {
+        "P_OUT": {
+          "direction": "output",
+          "connected_to": [
+            "PCS-01.P_IN"
+          ],
+          "is_open": false
+        },
+        "P_MON": {
+          "direction": "monitor",
+          "connected_to": [],
+          "is_open": true
+        }
+      }
+    },
+    {
+      "id": "MET-05",
+      "block_type": "meter",
+      "block_name": "Meter",
+      "position_px": {
+        "x": 480,
+        "y": 176
+      },
+      "properties": {
+        "meter_id": "",
+        "ct_ratio": "100:5"
+      },
+      "computed": {},
+      "port_connections": {
+        "P_IN": {
+          "direction": "input",
+          "connected_to": [
+            "PCS-01.P_OUT"
+          ],
+          "is_open": false
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "E01",
+      "from_node": "COM-02",
+      "from_node_name": "Combiner Box",
+      "from_port": "P_OUT",
+      "to_node": "PCS-01",
+      "to_node_name": "Power Station",
+      "to_port": "P_IN",
+      "wire_length_px": 146,
+      "wire_length_real": 18.31,
+      "wire_length_unit": "ft",
+      "properties": {
+        "length_ft": 18.31,
+        "voltage": 480,
+        "type": "Wire"
+      }
+    },
+    {
+      "id": "E02",
+      "from_node": "COM-03",
+      "from_node_name": "Combiner Box",
+      "from_port": "P_OUT",
+      "to_node": "PCS-01",
+      "to_node_name": "Power Station",
+      "to_port": "P_IN",
+      "wire_length_px": 121,
+      "wire_length_real": 15.07,
+      "wire_length_unit": "ft",
+      "properties": {
+        "length_ft": 15.075,
+        "voltage": 480,
+        "type": "Wire"
+      }
+    },
+    {
+      "id": "E03",
+      "from_node": "COM-04",
+      "from_node_name": "Combiner Box",
+      "from_port": "P_OUT",
+      "to_node": "PCS-01",
+      "to_node_name": "Power Station",
+      "to_port": "P_IN",
+      "wire_length_px": 167,
+      "wire_length_real": 20.86,
+      "wire_length_unit": "ft",
+      "properties": {
+        "length_ft": 20.863,
+        "voltage": 480,
+        "type": "Wire"
+      }
+    },
+    {
+      "id": "E04",
+      "from_node": "PCS-01",
+      "from_node_name": "Power Station",
+      "from_port": "P_OUT",
+      "to_node": "MET-05",
+      "to_node_name": "Meter",
+      "to_port": "P_IN",
+      "wire_length_px": 88,
+      "wire_length_real": 11.01,
+      "wire_length_unit": "ft",
+      "properties": {
+        "length_ft": 11.011,
+        "voltage": 480,
+        "type": "Wire"
+      }
+    }
+  ]
+}

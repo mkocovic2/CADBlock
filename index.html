@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CADChain - Blockchain Engineering Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="chain-status">
+      <div class="dot"></div>
+      <span id="chainLen">0 blocks</span>
+      &nbsp;|&nbsp;
+      <span id="ipfsStatus">IPFS: checking...</span>
+    </div>
+  </header>
+
+  <div class="body-wrap">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="role-switch">
+        <button class="role-btn active" id="roleEngineer" onclick="setRole('engineer')">Engineer</button>
+        <button class="role-btn" id="roleClient" onclick="setRole('client')">Client</button>
+      </div>
+      <div id="userBadge" style="margin:0 12px 12px;padding:8px 10px;background:#e8f4fd;border:1px solid #3498db;border-radius:4px;font-family:monospace;font-size:11px;color:#3498db;word-break:break-all;"></div>
+
+      <div class="nav-section">Workspace</div>
+      <div class="nav-item active" id="nav-overview" onclick="navigate('overview')">Overview</div>
+      <div class="nav-item" id="nav-contract" onclick="navigate('contract')">Contract</div>
+      <div class="nav-item" id="nav-milestones" onclick="navigate('milestones')">Milestones <span class="lock-icon" id="lock-milestones">[locked]</span></div>
+      <div class="nav-item" id="nav-deliverables" onclick="navigate('deliverables')">Deliverables <span class="lock-icon" id="lock-deliverables">[locked]</span></div>
+
+      <div class="nav-section">Finance</div>
+      <div class="nav-item" id="nav-invoices" onclick="navigate('invoices')">Invoices <span class="lock-icon" id="lock-invoices">[locked]</span></div>
+      <div class="nav-item" id="nav-change-orders" onclick="navigate('change-orders')">Change Orders <span class="lock-icon" id="lock-change-orders">[locked]</span></div>
+      <div class="nav-item" id="nav-payments" onclick="navigate('payments')">Payments</div>
+
+      <div class="nav-section">Chain</div>
+      <div class="nav-item" id="nav-blockchain" onclick="navigate('blockchain')">Blockchain</div>
+      <div class="nav-item" id="nav-new-contract" onclick="navigate('new-contract')">New Contract</div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- OVERVIEW PAGE -->
+      <div class="page active" id="page-overview">
+        <div class="page-title">Overview</div>
+        <div class="page-sub">Active project status at a glance</div>
+        <div id="contractBanner"></div>
+        <div class="grid-4" id="statCards">
+          <div class="stat-card"><div class="label">Contract Status</div><div class="value" id="statStatus" style="font-size:14px;">—</div></div>
+          <div class="stat-card"><div class="label">Total Value</div><div class="value" id="statValue">—</div></div>
+          <div class="stat-card"><div class="label">Paid Out</div><div class="value" id="statPaid">—</div></div>
+          <div class="stat-card"><div class="label">Milestones</div><div class="value" id="statMs">—</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Current Milestone</h3></div>
+            <div class="panel-body" id="currentMsPanel"><div class="empty-state">No active contract</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Recent Activity</h3></div>
+            <div class="panel-body" id="recentActivity" style="padding:0;max-height:220px;overflow-y:auto;"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Contract Select</h3><button class="btn btn-ghost btn-sm" onclick="navigate('new-contract')">+ New</button></div>
+          <div class="panel-body" style="padding:0;" id="contractListTable"></div>
+        </div>
+      </div>
+
+      <!-- CONTRACT PAGE -->
+      <div class="page" id="page-contract">
+        <div class="page-title">Contract</div>
+        <div class="page-sub">Terms, signatures, and lifecycle management</div>
+        <div id="contractDetailBanner"></div>
+        <div id="contractDetailContent"><div class="empty-state">Select a contract from Overview.</div></div>
+      </div>
+
+      <!-- MILESTONES PAGE -->
+      <div class="page" id="page-milestones">
+        <div class="page-title">Milestones</div>
+        <div class="page-sub">Project delivery stages and approvals</div>
+        <div id="milestonesContent"></div>
+      </div>
+
+      <!-- DELIVERABLES PAGE -->
+      <div class="page" id="page-deliverables">
+        <div class="page-title">Deliverables</div>
+        <div class="page-sub">Submit and manage engineering documents via IPFS</div>
+        <div id="deliverablesContent"></div>
+      </div>
+
+      <!-- INVOICES PAGE -->
+      <div class="page" id="page-invoices">
+        <div class="page-title">Invoices</div>
+        <div class="page-sub">Milestone payment invoices and late fee tracking</div>
+        <div id="invoicesContent"></div>
+      </div>
+
+      <!-- CHANGE ORDERS PAGE -->
+      <div class="page" id="page-change-orders">
+        <div class="page-title">Change Orders</div>
+        <div class="page-sub">Propose and manage formal scope changes</div>
+        <div id="changeOrdersContent"></div>
+      </div>
+
+      <!-- PAYMENTS PAGE -->
+      <div class="page" id="page-payments">
+        <div class="page-title">Payments &amp; Wallets</div>
+        <div class="page-sub">Wallet balances, escrow, and payment actions</div>
+        <div id="paymentsContent"></div>
+      </div>
+
+      <!-- BLOCKCHAIN PAGE -->
+      <div class="page" id="page-blockchain">
+        <div class="page-title">Blockchain Explorer</div>
+        <div class="page-sub">Immutable transaction and block history</div>
+        <div id="blockchainContent"></div>
+      </div>
+
+      <!-- NEW CONTRACT WIZARD PAGE -->
+      <div class="page" id="page-new-contract">
+        <div class="page-title">New Contract</div>
+        <div class="page-sub">Set up a new engineering project contract</div>
+        <div id="wizardContent"></div>
+      </div>
+
+    </main>
+  </div><!-- /.body-wrap -->
+</div><!-- /.shell -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
